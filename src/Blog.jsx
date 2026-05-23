@@ -8,7 +8,7 @@ import {
   FaUserCircle,
 } from "react-icons/fa";
 
-const API_URL ="https://dj-page-backend.onrender.com";
+const API_URL = "http://localhost:3000";
 
 export default function Blog() {
 
@@ -16,14 +16,16 @@ export default function Blog() {
     useState([]);
 
   useEffect(() => {
-  fetch(`${API_URL}/api/blog`)
-    .then((res) => {
-      if (!res.ok) throw new Error("Error en API");
-      return res.json();
-    })
-    .then((data) => setBlogPosts(data))
-    .catch((err) => console.log(err));
-}, []);
+
+    fetch(`${API_URL}/api/blog`)
+      .then((res) => res.json())
+      .then((data) => {
+
+        setBlogPosts(data);
+
+      });
+
+  }, []);
 
   return (
 
@@ -39,7 +41,7 @@ export default function Blog() {
 
           {/* LOGO */}
           <img
-            src="/images/logo.png"
+            src="/logo.png"
             alt="logo"
             className="navbar-logo"
           />

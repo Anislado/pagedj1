@@ -20,7 +20,7 @@ import {
   Bar
 } from "recharts";
 
-const API_URL = "https://dj-page-backend.onrender.com";
+const API_URL = "http://localhost:3000";
 
 export default function Admin() {
 

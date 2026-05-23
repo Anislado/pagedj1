@@ -24,19 +24,18 @@ export default function Catalogo() {
   const [currentImage, setCurrentImage] = useState(0);
 
   const productImages = [
-   "/images/Cabina_DJ.jpeg",
-  "/images/laserdj.jpg",
+    "/Cabina_DJ.jpeg",
+    "/Cabina_DJ1.jpeg",
+    "/Cabina_DJ2.jpeg",
   ];
 
   useEffect(() => {
 
-    fetch("https://dj-page-backend.onrender.com/api/products")
-      .then((res) => res.json())
-      .then((data) => {
-
-        setProducts(data);
-
-      });
+    fetch(`${import.meta.env.VITE_API_URL}/api/products`)
+  .then((res) => res.json())
+  .then((data) => {
+    setProducts(data);
+  });
 
   }, []);
 
@@ -151,7 +150,7 @@ export default function Catalogo() {
           <div>
 
             <img
-              src="/images/logo.png"
+              src="/logo.png"
               alt="logo"
               className="navbar-logo"
             />
@@ -354,15 +353,17 @@ export default function Catalogo() {
 
       <div className="service-card h-100">
 
-      <img src="/images/Cabina_DJ.jpeg" 
-  alt={product.title}
-  className="img-fluid rounded-4 mb-4"
-  style={{
-    height: "250px",
-    width: "100%",
-    objectFit: "cover",
-  }}
-/>
+        {/* IMAGEN */}
+        <img
+          src={product.image}
+          alt={product.title}
+          className="img-fluid rounded-4 mb-4"
+          style={{
+            height: "250px",
+            width: "100%",
+            objectFit: "cover",
+          }}
+        />
 
         {/* TITULO */}
         <h3 className="fw-bold mb-3">
@@ -414,8 +415,40 @@ export default function Catalogo() {
         {/* BOTON */}
         <button
           className="cotizar-btn w-100 mt-4"
-           onClick={() => addToCart(product)}
+          onClick={() => {
 
+            const cart = JSON.parse(
+              localStorage.getItem("cart")
+            ) || [];
+
+            const existingProduct = cart.find(
+              (item) =>
+                item._id === product._id
+            );
+
+            if (existingProduct) {
+
+              existingProduct.quantity += 1;
+
+            } else {
+
+              cart.push({
+                ...product,
+                quantity: 1,
+              });
+
+            }
+
+            localStorage.setItem(
+              "cart",
+              JSON.stringify(cart)
+            );
+
+            alert(
+              "Producto agregado al carrito"
+            );
+
+          }}
         >
 
           Agregar al carrito
@@ -552,14 +585,26 @@ $250 dentro de CDMX.</li>
              <Button
   className="neon-login-btn rounded-pill fw-bold py-3 mt-4"
   onClick={() => {
-  addToCart({
-    _id: "cabina-dj-3d",
-    title: "Cabina DJ 3D",
-    price: 3000,
-    image: "/images/Cabina_DJ.jpeg",
-    quantity: 1,
-  });
-}}
+
+    const producto = {
+      nombre: "Cabina DJ 3D",
+      precio: 3000,
+      imagen: "/Cabina_DJ.jpeg",
+    };
+
+    const carritoActual =
+      JSON.parse(localStorage.getItem("carrito")) || [];
+
+    carritoActual.push(producto);
+
+    localStorage.setItem(
+      "carrito",
+      JSON.stringify(carritoActual)
+    );
+
+    alert("Producto agregado al carrito");
+
+  }}
 >
   Agregar al carrito
 </Button> 

@@ -172,7 +172,7 @@ export default function Carrito() {
 
           {/* LOGO */}
           <img
-            src="/images/logo.png"
+            src="/logo.png"
             alt="logo"
             style={{
               height: "75px",
@@ -379,10 +379,10 @@ export default function Carrito() {
                     >
 
                       <img
-  src={product.image || "/images/Cabina_DJ.jpeg"}
-  alt={product.title}
-  className="img-fluid rounded mb-3"
-/>
+                        src={product.image}
+                        alt={product.title}
+                        className="img-fluid rounded mb-3"
+                      />
 
                       <h2>
                         {product.title}
@@ -538,7 +538,7 @@ export default function Carrito() {
 
     await fetch(
 
-"https://dj-page-backend.onrender.com/api/orders",
+      "http://localhost:3000/api/orders",
 
       {
 
@@ -569,7 +569,7 @@ export default function Carrito() {
     const paymentResponse =
       await fetch(
 
-        "https://dj-page-backend.onrender.com/api/payments/create-preference",
+        "http://localhost:3000/api/payments/create-preference",
 
         {
 

@@ -1,6 +1,9 @@
 import { useRef, useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import Calendar from "react-calendar";
+import {
+  Link,
+  useNavigate
+} from "react-router-dom";import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 
   import {
@@ -21,7 +24,7 @@ import "react-calendar/dist/Calendar.css";
     Tab,
   } from "react-bootstrap";
 
-const API_URL = "https://dj-page-backend.onrender.com";
+const API_URL = "http://localhost:3000";
 
   export default function App() {
 
@@ -30,9 +33,14 @@ const API_URL = "https://dj-page-backend.onrender.com";
     /* LOGIN */
     const [showModal, setShowModal] = useState(false);
 
+    /* nuevo */
+    
+    const navigate = useNavigate();
+
     const [isLoggedIn, setIsLoggedIn] = useState(false);
 
     const [currentUser, setCurrentUser] = useState("Usuario");
+    console.log("Usuario actual:", currentUser);
 
     const [showUserMenu, setShowUserMenu] = useState(false);
 
@@ -235,49 +243,50 @@ const [showQuoteModal, setShowQuoteModal] = useState(false);
       >
 
         {/* NAVBAR */}
-        <nav className="fixed-top navbar-custom">
+       <nav className="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+  <div className="container-fluid px-3 px-lg-5">
 
-          <div className="container-fluid px-5 py-3 d-flex align-items-center justify-content-between">
+    {/* LOGO */}
+    <a className="navbar-brand" href="#">
+      <img
+        src="/logo.png"
+        alt="Logo"
+        className="navbar-logo"
+      />
+    </a>
 
-            {/* LOGO */}
-            <div>
-              <img
-                src="/images/logo.png"
-                alt="logo"
-                className="navbar-logo"
-              />
-            </div>
+    {/* BOTON HAMBURGUESA */}
+    <button
+      className="navbar-toggler border-0 shadow-none"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarDJ"
+      aria-controls="navbarDJ"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span className="navbar-toggler-icon"></span>
+    </button>
 
-            {/* MENU */}
-            <div className="d-none d-lg-flex align-items-center gap-4">
-
-              <a
-                href="#servicios"
-                className="nav-link-custom"
-              >
-                Servicios
-              </a>
-
-            <a
-  href="/blog"
-  className="nav-link-custom"
+     {/* MENU */}
+<div
+  className="collapse navbar-collapse justify-content-end"
+  id="navbarDJ"
 >
+    <div className="d-flex flex-column flex-lg-row align-items-center gap-4 mt-3 mt-lg-0"></div>
+              
+
+            <Link to="/blog" className="nav-link-custom mobile-nav-item">
   Blog
-</a>
+</Link>
 
-            <a
-    href="/catalogo"
-    className="nav-link-custom"
-  >
-    Catálogo
-  </a>
+    <Link to="/catalogo" className="nav-link-custom px-3 py-2">
+  Catálogo
+</Link>
 
-  <a
-    href="/carrito"
-    className="nav-link-custom"
-  >
-    Carrito
-  </a>
+  <Link to="/carrito" className="nav-link-custom px-3 py-2">
+  Carrito
+</Link>
 
               {/* LOGIN BUTTON */}
             <div className="position-relative">
@@ -382,7 +391,7 @@ const [showQuoteModal, setShowQuoteModal] = useState(false);
           <div className="container hero-content position-relative z-2">
 
             <img
-              src="/images/logo.png"
+              src="/logo.png"
               alt="DJ"
               className="img-fluid hero-logo"
             />
@@ -1535,6 +1544,179 @@ const [showQuoteModal, setShowQuoteModal] = useState(false);
 
 .react-calendar__navigation button:hover{
   background:rgba(255,255,255,.08);
+}
+
+/* ============================= */
+/* RESPONSIVE TABLET */
+/* ============================= */
+@media (max-width: 992px){
+
+  .navbar-custom .container-fluid{
+    padding-left:20px !important;
+    padding-right:20px !important;
+  }
+
+  .navbar-logo{
+    height:60px;
+  }
+
+  .hero-logo{
+    width:260px;
+  }
+
+  .hero-text{
+    font-size:1.2rem;
+    padding:0 20px;
+  }
+
+  .section-title{
+    font-size:2.2rem;
+  }
+
+  .service-card{
+    padding:22px;
+  }
+
+  .music-btn{
+    left:15px;
+    bottom:15px;
+    font-size:.9rem;
+    padding:12px 18px;
+  }
+
+  .calendar-float,
+  .whatsapp-float{
+    width:60px;
+    height:60px;
+    font-size:1.5rem;
+  }
+}
+
+
+/* ============================= */
+/* RESPONSIVE CELULAR */
+/* ============================= */
+@media (max-width: 768px){
+
+  .navbar-custom{
+    padding:8px 0;
+  }
+
+  .navbar-logo{
+    height:52px;
+  }
+
+  .hero-section{
+    min-height:100vh;
+    padding:120px 15px 40px;
+  }
+
+  .hero-logo{
+    width:220px;
+    max-width:90%;
+  }
+
+  .hero-text{
+    font-size:1rem;
+    line-height:1.6;
+    padding:0 15px;
+  }
+
+  .hero-btn{
+    width:100%;
+    max-width:280px;
+    text-align:center;
+    padding:14px;
+  }
+
+  .section-title{
+    font-size:1.9rem;
+  }
+
+  .price-text{
+    font-size:2rem;
+  }
+
+  .service-card{
+    padding:20px;
+    margin-bottom:20px;
+  }
+
+  .review-box{
+    padding:18px;
+  }
+
+  .review-form{
+    padding:18px;
+  }
+
+  .music-btn{
+    bottom:20px;
+    left:15px;
+    font-size:.8rem;
+    padding:10px 14px;
+  }
+
+  .calendar-float{
+    width:55px;
+    height:55px;
+    bottom:95px;
+    right:15px;
+    font-size:1.4rem;
+  }
+
+  .whatsapp-float{
+    width:55px;
+    height:55px;
+    bottom:25px;
+    right:15px;
+    font-size:1.4rem;
+  }
+
+  .user-menu{
+    right:0;
+    min-width:170px;
+  }
+
+  .react-calendar{
+    padding:10px;
+    font-size:.9rem;
+  }
+
+}
+
+
+/* ============================= */
+/* CELULARES PEQUEÑOS */
+/* ============================= */
+@media (max-width: 480px){
+
+  .hero-logo{
+    width:180px;
+  }
+
+  .hero-text{
+    font-size:.95rem;
+  }
+
+  .section-title{
+    font-size:1.6rem;
+  }
+
+  .price-text{
+    font-size:1.7rem;
+  }
+
+  .service-card{
+    border-radius:16px;
+  }
+
+  .review-avatar-small{
+    width:40px;
+    height:40px;
+    font-size:.9rem;
+  }
+
 }
 
         `}</style>
